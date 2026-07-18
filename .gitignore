@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local market data and generated outputs
+data/raw/
+data/processed/
+outputs/
+
+# Vite Press
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Codegraph
+.codegraph
