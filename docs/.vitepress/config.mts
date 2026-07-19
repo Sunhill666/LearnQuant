@@ -10,6 +10,18 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Learn Quant',
   description: '面向程序员的中文量化实战教程',
+  head: [
+    ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    [
+      'link',
+      {
+        rel: 'apple-touch-icon',
+        sizes: '180x180',
+        href: '/apple-touch-icon.png',
+      },
+    ],
+  ],
 
   markdown: {
     container: {
