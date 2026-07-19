@@ -7,7 +7,7 @@ hero:
   tagline: 用熟悉的 Python，从市场数据一路走到可信、可复现的策略研究。
   actions:
     - theme: brand
-      text: 开始第一单元
+      text: 开始学习
       link: /units/00-getting-started
     - theme: alt
       text: 查看学习路线

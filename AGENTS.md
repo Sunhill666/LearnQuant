@@ -2,7 +2,7 @@
 
 本项目是一套面向程序员的量化实战教程。教程通过多个循序渐进的单元，带领读者完成可运行、可验证的量化实践，并在实践过程中穿插必要的金融与量化知识。
 
-正式 GitHub 仓库为 `https://github.com/Sunhill666/LearnQuant`。仓库链接、站点编辑链接和项目元数据应保持一致。除非部署方式已经确定为 GitHub Pages 项目站点，否则不要仅根据仓库名设置 VitePress `base`。
+正式 GitHub 仓库为 `https://github.com/Sunhill666/LearnQuant`，Vercel 部署的正式教程站为 `https://quant.instanext.cn`。仓库链接、在线教程链接、站点编辑链接和项目元数据应保持一致。当前使用自定义根域名部署，VitePress 不设置路径型 `base`。
 
 ## 目标读者
 
@@ -23,7 +23,7 @@
 
 - `docs/` 是 VitePress 的站点根目录，只存放应该直接呈现给教程读者的内容。
 - `docs/units/` 存放已可学习的实战单元；`docs/reference/` 存放术语和数据口径等读者参考资料；`docs/public/` 存放由站点直接提供的静态资源。
-- VitePress 配置集中在 `docs/.vitepress/config.mts`。新增、移动或删除读者页面时，应同步检查导航、侧边栏、前后单元链接和站内链接。
+- VitePress 站点配置集中在 `docs/.vitepress/config.mts`，全局客户端集成放在 `docs/.vitepress/theme/index.ts`。新增、移动或删除读者页面时，应同步检查导航、侧边栏、前后单元链接和站内链接。
 - `examples/unitNN/` 存放各单元可直接运行的 Python 示例。文档中的命令应直接运行有教学意义的示例，不为展示入口而创建只打印提示文字的脚本。
 - `planning/` 存放内部大纲、写作模板和后续规划，不参与 VitePress 构建，也不应出现在读者导航中。
 - `tests/` 用于维护者验证示例代码。除非某单元的教学主题就是软件测试，否则不要在教程正文中要求读者运行单元测试，也不要展示测试数量等内部验证信息。

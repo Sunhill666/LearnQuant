@@ -10,6 +10,7 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://quant.instanext.cn"
 Repository = "https://github.com/Sunhill666/LearnQuant"
 Issues = "https://github.com/Sunhill666/LearnQuant/issues"
 
