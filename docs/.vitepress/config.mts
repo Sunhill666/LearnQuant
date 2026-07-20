@@ -4,12 +4,21 @@ const units = [
   { text: '00 准备开发环境', link: '/units/00-getting-started' },
   { text: '01 认识市场与行情', link: '/units/01-market-and-data' },
   { text: '02 获取并检查数据', link: '/units/02-data-quality' },
+  { text: '03 从价格计算收益', link: '/units/03-returns' },
+  { text: '04 第一个交易策略', link: '/units/04-first-strategy' },
+  { text: '05 从零实现回测', link: '/units/05-backtest' },
+  { text: '06 评价策略表现', link: '/units/06-performance' },
+  { text: '07 揭穿完美回测', link: '/units/07-backtest-pitfalls' },
+  { text: '08 参数、样本与过拟合', link: '/units/08-overfitting' },
+  { text: '09 加入风险管理', link: '/units/09-risk-management' },
+  { text: '10 完成研究报告', link: '/units/10-research-report' },
 ]
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Learn Quant',
   description: '面向程序员的中文量化实战教程',
+  cleanUrls: true,
   head: [
     ['link', { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
@@ -24,6 +33,7 @@ export default defineConfig({
   ],
 
   markdown: {
+    math: true,
     container: {
       infoLabel: '说明',
       tipLabel: '提示',
@@ -46,7 +56,7 @@ export default defineConfig({
         items: [{ text: '学习路线', link: '/guide/' }],
       },
       {
-        text: '量化实战',
+        text: '量化入门',
         items: units,
       },
       {

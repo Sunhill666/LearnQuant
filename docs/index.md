@@ -1,4 +1,7 @@
 ---
+title: Learn Quant
+titleTemplate: false
+description: 面向程序员的中文量化实战教程，用 Python 从市场数据走到可信、可复现的策略研究。
 layout: home
 
 hero:

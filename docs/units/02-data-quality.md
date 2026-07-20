@@ -1,3 +1,8 @@
+---
+title: '单元 02：获取并检查行情数据'
+description: '清洗带有格式问题的日线行情，执行完整性、唯一性、OHLC 与交易日质量审计。'
+---
+
 # 单元 02：获取并检查行情数据
 
 前两个单元使用的 `demo_etf_daily.csv` 已经整齐、正确。但现实中的数据通常不会主动告诉你：这里多了一行，那里少了一天，某个价格无法解析，证券代码还藏着一个空格。
@@ -21,8 +26,6 @@
 ```bash
 uv run python examples/unit02/check_data_quality.py
 ```
-
-预计用时：60～75 分钟。
 
 ## 前置条件
 
@@ -64,7 +67,7 @@ uv run python examples/unit02/check_data_quality.py
 清洗负责执行已经确定的规则，审计负责暴露仍未解决的问题。不能为了让检查变成绿色而随意改数据。
 :::
 
-## 第一步：认识原始样例
+## 认识原始样例
 
 本单元使用 [`demo_etf_daily_raw.csv`](/data/demo_etf_daily_raw.csv)。它由项目根据前一单元的正确样例构造，包含 11 行记录和三类问题：
 
@@ -78,7 +81,7 @@ uv run python examples/unit02/check_data_quality.py
 很多金融数据错误没有唯一答案。如果收盘价缺失，我们不知道正确价格；如果同一天出现两个不同收盘价，也不知道该信哪一个。自动填一个数字只会把可见的缺失变成更难发现的错误。
 :::
 
-## 第二步：先定义什么叫“正确”
+## 先定义什么叫“正确”
 
 没有数据契约（Data Contract），就没有可执行的质量检查。数据契约是对表结构和业务规则的明确约定。
 
@@ -100,7 +103,7 @@ uv run python examples/unit02/check_data_quality.py
 
 这些规则只适用于当前数据契约。例如，成交量为 0 在某些数据中可能合法，价格为 0 通常不合法；分钟行情的主键还需要时间戳。把规则写进代码前，必须先确认资产类型和数据供应商的定义。
 
-## 第三步：解析日期和数值
+## 解析日期和数值
 
 原始 CSV 中的日期和数字最初只是文本表示。程序需要把它们转换为适合比较和计算的类型：
 
@@ -123,7 +126,7 @@ for column in ["open", "high", "low", "close", "volume"]:
 
 研究代码不应该只检查某一种缺失表示。pandas 的 `isna()` 可以统一识别常见缺失值。
 
-## 第四步：只执行确定性清洗
+## 只执行确定性清洗
 
 打开 `examples/unit02/check_data_quality.py`，函数 `clean_unambiguous_issues` 只做三件事。
 
@@ -164,7 +167,7 @@ prices = prices.sort_values(["symbol", "date"], kind="stable")
 
 稳定排序（Stable Sort）会保留排序键相同时记录的原始相对次序。但稳定排序并不能解决冲突重复，所以排序后仍要检查主键唯一性。
 
-## 第五步：执行质量审计
+## 执行质量审计
 
 清洗之后，`audit_prices` 从七个方面检查数据。
 
@@ -209,7 +212,7 @@ high ≥ low
 
 停牌（Trading Suspension）也需要结合数据契约判断。有的供应商在停牌日保留一行并把成交量记为 0，有的供应商不返回该行。缺少记录可能是数据丢失，也可能是市场状态，检查器只能报告差异，不能凭空决定如何填补。
 
-## 第六步：运行完整流程
+## 运行完整流程
 
 执行：
 
@@ -250,7 +253,7 @@ uv run python -m json.tool --no-ensure-ascii outputs/unit02/data_quality_report.
 
 实际报告还保留每项清洗动作及受影响行数。报告让程序和读者都能回答：输入多少行、改了什么、输出多少行、还有哪些未解决问题。
 
-## 第七步：人工检查图表
+## 人工检查图表
 
 打开 `outputs/unit02/cleaned_prices.png`。上图是收盘价，下图是成交量。
 

@@ -1,3 +1,8 @@
+---
+title: 'demo_etf_daily.csv 数据说明'
+description: '说明 DEMO_ETF 合成日频行情的来源、字段、时间范围、单位和价格口径。'
+---
+
 # `demo_etf_daily.csv` 数据说明
 
 ## 来源与授权

@@ -1,3 +1,8 @@
+---
+title: 'demo_etf_daily_raw.csv 数据说明'
+description: '说明单元 02 待清洗行情中的空白、重复与乱序问题，以及配套交易日历。'
+---
+
 # `demo_etf_daily_raw.csv` 数据说明
 
 ## 来源与用途
